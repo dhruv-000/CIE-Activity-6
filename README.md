@@ -14,6 +14,3 @@ The app shows model results using a test split. Change the model and experiment 
 - `requirements.txt` — Python packages needed by the app
 - `REPORT.md` — activity report template
 
-## Deploy
-
-This project is set up for Streamlit Community Cloud. Select this GitHub repository, choose the `main` branch, and set the main file path to `app.py`.
