@@ -1,59 +1,51 @@
-# CIE Activity-6: Auto MPG Model Deployment
+# CIE Activity-6: Auto MPG Model Lab
 
-## 1. Project details
+## Project details
 
 | Item | Details |
 | --- | --- |
 | Project title | Auto MPG Model Lab |
 | Student name / USN | Add your details |
 | Course / class | Add your details |
-| Activity | CIE Activity-6 — Project Deployment |
-| Live project link | Paste the deployed Streamlit URL here |
-| Source code link | Paste the GitHub repository URL here |
+| Live project link | Add the Streamlit Cloud URL after deployment |
+| Source code | [GitHub repository](https://github.com/dhruv-000/CIE-Activity-6) |
 
-## 2. Objective
+## Objective
 
-Build and deploy an interactive Streamlit application that demonstrates Linear Regression, Logistic Regression, K-Nearest Neighbors, and Support Vector Machine models using the Auto MPG dataset.
+Build and deploy a simple Streamlit application that demonstrates Linear Regression, Logistic Regression, K-Nearest Neighbors (KNN), and Support Vector Machine (SVM) using the Auto MPG dataset.
 
-## 3. Dataset and preparation
+## Technologies used
 
-The bundled `data/auto-mpg.csv` dataset has 398 vehicle records. The input features are cylinders, displacement, horsepower, weight, acceleration, model year, and origin. MPG is the numeric target for Linear Regression. For classification, records are labeled Higher MPG when MPG is at least the dataset median, and Lower MPG otherwise. Missing horsepower is imputed with the median using a scikit-learn pipeline.
+Python, Streamlit, Pandas, scikit-learn, and Matplotlib.
 
-## 4. Models and evaluation
+## Dataset and method
 
-Linear Regression predicts a continuous MPG value. Its test results are shown as mean absolute error and R². Logistic Regression, KNN, and SVM predict one of the two MPG groups; their test accuracy and confusion matrix are shown in the app. A train/test split is used so evaluation is performed on held-out records. The split can change with the sidebar random seed and test percentage.
+The project uses 398 car records from the Auto MPG dataset. Seven vehicle measurements are used as input features: cylinders, displacement, horsepower, weight, acceleration, model year, and origin. Missing horsepower values are filled with the median.
 
-## 5. Deployment steps
+Linear Regression predicts a numeric MPG value. Logistic Regression, KNN, and SVM classify cars as Higher MPG or Lower MPG, using the dataset median as the cutoff. The app splits the data into training and test sets and displays evaluation results for the selected model.
 
-1. Upload the project files to a GitHub repository.
-2. Create a Streamlit Community Cloud app from that repository and choose `app.py` as the entry point.
-3. Open the deployed URL and confirm that each model loads and displays its result.
-4. Add the deployed URL and repository URL to this report.
+## Results shown in the screenshots
 
-## 6. Screenshots
+With a 20% test set and random seed 42, the Linear Regression screenshot shows a mean absolute error of 2.26 MPG and an R² score of 0.848. The Logistic Regression screenshot shows 93.8% accuracy. Its confusion matrix shows 36 correctly classified Lower MPG cars, 39 correctly classified Higher MPG cars, and 5 incorrect classifications.
 
-Add screenshots from your own deployed app below. Capture at least the main page and results for each model.
-
-### Main page / dataset
-
-![Main page and dataset screenshot](screenshots/main-page.png)
+## Screenshots
 
 ### Linear Regression results
 
-![Linear Regression screenshot](screenshots/linear-regression.png)
+![Linear Regression metrics](screenshots/linear-regression-metrics.png)
 
 ### Logistic Regression results
 
-![Logistic Regression screenshot](screenshots/logistic-regression.png)
+![Logistic Regression accuracy](screenshots/logistic-regression-metrics.png)
 
-### KNN results
+### Logistic Regression confusion matrix
 
-![KNN screenshot](screenshots/knn.png)
+![Logistic Regression confusion matrix](screenshots/logistic-regression-confusion-matrix.png)
 
-### SVM results
+### Linear Regression prediction chart
 
-![SVM screenshot](screenshots/svm.png)
+![Linear Regression actual versus predicted MPG](screenshots/linear-regression-chart.png)
 
-## 7. Conclusion
+## Conclusion
 
-The project provides a simple comparison of one regression model and three classification models through an interactive web app. Deployment makes the app accessible through a browser without requiring users to run the Python source code locally. Add your observed metric values and any deployment issues you encountered before submitting.
+The app demonstrates how regression predicts a numeric value and how classification models assign cars to MPG groups. Its sidebar lets users select a model and adjust the test split and model settings. Add the live Streamlit URL and student details above before submitting.
